@@ -27,7 +27,7 @@ server {
     }
 
     location / {
-        try_files $uri $uri/ /index.php?$query_string;
+        try_files $uri $uri/ /index.php?s=$uri&$query_string;
     }
 
     location ~ ^/index\.php$ {

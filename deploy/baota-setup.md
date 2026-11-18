@@ -27,6 +27,7 @@ composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction
 API 与后台同域名：/api/v1/ 为接口，/admin/ 为后台。
 HTTPS 证书由宝塔申请，参考 nginx.conf.example 设置路由、后台静态目录与安全规则。
 示例已填写 zhirencasting.cc 和 /www/wwwroot/default/zhiren-mini；按实际安装位置核对项目路径、证书路径与 PHP-FPM socket。不要直接覆盖宝塔整份网站配置。
+ThinkPHP 6 的 API 路由需在 Nginx 中传入路径参数：`try_files $uri $uri/ /index.php?s=$uri&$query_string;`。若 `/index.php?s=/api/v1/health` 正常而 `/api/v1/health` 返回 404，请检查此规则。
 
 ## 2. 导入当前真实业务数据
 
