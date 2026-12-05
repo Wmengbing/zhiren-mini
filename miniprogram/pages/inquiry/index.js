@@ -1,7 +1,11 @@
 const { request, toastError } = require('../../utils/api')
+const { enableShareMenu } = require('../../utils/share')
 Page({
   data: { productId: 0, productName: '', name: '', phone: '', message: '', consent: false, submitting: false },
-  onLoad(options) { this.setData({ productId: Number(options.product_id || 0), productName: decodeURIComponent(options.product_name || '') }) },
+  onLoad(options = {}) { enableShareMenu(); this.setData({ productId: Number(options.product_id || 0), productName: decodeURIComponent(options.product_name || '') }) },
+  // 仅分享咨询入口，不携带用户填写的联系信息和需求。
+  onShareAppMessage() { return { title: '合作咨询 · 志人精密铸造', path: '/pages/inquiry/index' } },
+  onShareTimeline() { return { title: '合作咨询 · 志人精密铸造', query: '' } },
   nameInput(event) { this.setData({ name: event.detail.value }) },
   phoneInput(event) { this.setData({ phone: event.detail.value }) },
   messageInput(event) { this.setData({ message: event.detail.value }) },

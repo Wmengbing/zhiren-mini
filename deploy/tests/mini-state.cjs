@@ -15,6 +15,7 @@ function pageFixture(name) {
     require: () => ({
       request: url => new Promise((resolve, reject) => calls.push({ url, resolve, reject })),
       toastError() {},
+      enableShareMenu() {},
     }),
     Page: definition => { page = definition },
   }
@@ -66,7 +67,7 @@ async function main() {
   for (const version of ['release', 'trial', 'develop']) {
     const sandbox = { module: { exports: {} }, wx: { getAccountInfoSync: () => ({ miniProgram: { envVersion: version } }) }, require: () => { throw new Error('no local config') } }
     vm.runInNewContext(configCode, sandbox)
-    assert.equal(sandbox.module.exports.apiBase, version === 'develop' ? 'http://127.0.0.1:8000' : 'https://zhirencasting.cc')
+    assert.equal(sandbox.module.exports.apiBase, version === 'develop' ? 'http://127.0.0.1:18081' : 'https://zhirencasting.cc')
   }
   for (const override of ['http://127.0.0.1:8000', 'https://localhost', 'https://api.example.test/']) {
     const sandbox = { module: { exports: {} }, wx: { getAccountInfoSync: () => ({ miniProgram: { envVersion: 'release' } }) }, require: () => ({ productionApiBase: override }) }

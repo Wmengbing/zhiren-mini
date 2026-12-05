@@ -1,5 +1,9 @@
 const { request, toastError } = require('../../utils/api')
+const { enableShareMenu } = require('../../utils/share')
 Page({
+  onLoad() { enableShareMenu() },
+  onShareAppMessage() { return { title: '江西志人不锈钢制品有限公司 · 精密铸造', path: '/pages/home/index' } },
+  onShareTimeline() { return { title: '江西志人不锈钢制品有限公司 · 精密铸造' } },
   data: { settings: {}, heroLines: ['精密铸造', '专注品质'], banners: [], categories: [], products: [], articles: [], loading: true },
   onShow() { this.load() },
   async load() {

@@ -1,6 +1,15 @@
 const { request, toastError } = require('../../utils/api')
+const { enableShareMenu } = require('../../utils/share')
 Page({
   data: { categories: [], selected: 0, keyword: '', items: [], total: 0, page: 1, hasMore: true, loading: false, error: '' },
+  onLoad(options = {}) {
+    enableShareMenu()
+    const category = Number(options.category_id || 0)
+    this.setData({ selected: Number.isSafeInteger(category) && category > 0 ? category : 0, keyword: options.keyword || '' })
+  },
+  shareQuery() { return `category_id=${this.data.selected}&keyword=${encodeURIComponent(this.data.keyword)}` },
+  onShareAppMessage() { return { title: '产品中心 · 志人精密铸造', path: `/pages/products/index?${this.shareQuery()}` } },
+  onShareTimeline() { return { title: '产品中心 · 志人精密铸造', query: this.shareQuery() } },
   onShow() {
     const pending = getApp().globalData.productCategoryId
     if (pending !== undefined) {

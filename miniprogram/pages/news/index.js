@@ -1,7 +1,10 @@
 const { request, toastError } = require('../../utils/api')
+const { enableShareMenu } = require('../../utils/share')
 Page({
   data: { items: [], page: 1, hasMore: true, loading: false, error: '' },
-  onLoad() { this.reload() },
+  onLoad() { enableShareMenu(); this.reload() },
+  onShareAppMessage() { return { title: '企业资讯 · 志人精密铸造', path: '/pages/news/index' } },
+  onShareTimeline() { return { title: '企业资讯 · 志人精密铸造' } },
   async reload() {
     this.requestId = (this.requestId || 0) + 1
     this.setData({ items: [], page: 1, hasMore: true, loading: false, error: '' })
