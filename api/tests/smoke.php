@@ -79,7 +79,10 @@ try {
     callApi('PUT', '/admin/categories/' . $categoryId, ['status' => 0], $token);
     verify(callApi('GET', '/products/' . $productId)[0] === 404, 'inactive category detail hidden');
     verify(callApi('GET', '/products?keyword=' . $username)[1]['total'] === 0, 'inactive category products hidden');
-    verify(callApi('POST', '/inquiries', ['name' => 'Smoke User', 'phone' => '13800000000', 'message' => 'Smoke inquiry'])[0] === 400, 'consent enforced');
+    $inquiry = ['name' => 'Smoke User', 'phone' => '13800000000', 'message' => 'Smoke inquiry'];
+    verify(callApi('POST', '/inquiries', $inquiry)[0] === 400, 'consent enforced');
+    verify(callApi('POST', '/inquiries', $inquiry + ['consent' => true, 'consent_version' => '2026-11-07'])[0] === 400, 'old notice rejected');
+    verify(callApi('POST', '/inquiries', $inquiry + ['consent' => 'true', 'consent_version' => '2026-12-16'])[0] === 400, 'explicit boolean required');
     verify(callApi('POST', '/admin/security/password', ['current_password' => $password, 'new_password' => $nextPassword], $token)[0] === 200, 'password change');
     verify(callApi('GET', '/admin/me', null, $token)[0] === 401 && callApi('GET', '/admin/me', null, $secondToken)[0] === 401, 'password change revokes all sessions');
     [$status, $session] = callApi('POST', '/admin/login', ['username' => $username, 'password' => $nextPassword]);

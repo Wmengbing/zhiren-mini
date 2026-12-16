@@ -7,6 +7,9 @@ use think\Response;
 
 class PublicApi extends ApiBase
 {
+    // 与小程序 utils/consent.js 保持一致，代表本次咨询的服务协议与隐私政策。
+    private const INQUIRY_CONSENT_VERSION = '2026-12-16';
+
     protected function ok($data = null, string $message = 'success'): Response
     {
         $baseUrl = (string) env('SITE.PUBLIC_BASE_URL', $this->request->domain());
@@ -147,7 +150,12 @@ class PublicApi extends ApiBase
     public function inquiry(): Response
     {
         $data = $this->input();
-        if (($data['consent'] ?? false) !== true || ($data['consent_version'] ?? '') !== '2026-11-07') return $this->fail('请阅读并同意联系信息使用说明');
+        if (($data['consent'] ?? false) !== true) {
+            return $this->fail('请先阅读并同意《用户服务协议》和《隐私政策》');
+        }
+        if (($data['consent_version'] ?? '') !== self::INQUIRY_CONSENT_VERSION) {
+            return $this->fail('协议已更新，请更新小程序后重新阅读并同意');
+        }
         foreach (['name', 'phone', 'message'] as $field) {
             if (!is_string($data[$field] ?? null)) return $this->fail('咨询信息格式不正确');
         }
@@ -167,7 +175,7 @@ class PublicApi extends ApiBase
             'name' => $name, 'phone' => $phone, 'message' => $message,
             'product_id' => $productId ?: null, 'status' => 0,
             'ip_hash' => hash('sha256', $ip), 'created_at' => date('Y-m-d H:i:s'),
-            'consent_version' => '2026-11-07', 'consented_at' => date('Y-m-d H:i:s'),
+            'consent_version' => self::INQUIRY_CONSENT_VERSION, 'consented_at' => date('Y-m-d H:i:s'),
         ]);
         return $this->ok(null, '提交成功，我们会尽快联系您');
     }

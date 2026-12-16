@@ -1,0 +1,16 @@
+<web-view wx:if="{{src}}" src="{{src}}" binderror="onWebError" />
+<view wx:else class="container staff-page">
+  <view class="staff-brand">
+    <image src="/assets/images/official-logo.png" mode="aspectFit" class="staff-logo" />
+    <text class="staff-tag">员工服务</text>
+  </view>
+  <view class="card staff-card">
+    <view class="staff-title">{{error ? '无法进入工作台' : '正在验证员工身份'}}</view>
+    <view class="staff-copy">{{error || '请稍候…'}}</view>
+    <view wx:if="{{needsConsent}}" class="agreement-links">
+      <navigator url="/pages/legal/index?doc=privacy&settings=1">打开《隐私政策》与核验设置</navigator>
+    </view>
+    <button wx:if="{{error}}" class="primary-button staff-action" bindtap="enter">重新进入</button>
+  </view>
+  <button class="staff-home" bindtap="home">返回官网首页</button>
+</view>

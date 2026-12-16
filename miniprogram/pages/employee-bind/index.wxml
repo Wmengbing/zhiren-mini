@@ -1,0 +1,59 @@
+<view class="container staff-page">
+  <view class="staff-brand">
+    <image src="/assets/images/official-logo.png" mode="aspectFit" class="staff-logo" />
+    <text class="staff-tag">员工服务</text>
+  </view>
+
+  <view class="card staff-card">
+    <block wx:if="{{state === 'consent'}}">
+      <view class="staff-title">绑定前请阅读</view>
+      <view class="staff-copy">我们会向公司 MES 提交绑定码，展示脱敏姓名。确认绑定时，MES 将验证您的密码，并保存微信身份标识的摘要与员工账号的关联，以便本机下次打开时自动核验员工身份。</view>
+      <view class="agreement-links">
+        <navigator url="/pages/legal/index?doc=terms">《用户服务协议》</navigator>
+        <navigator url="/pages/legal/index?doc=privacy">《隐私政策》</navigator>
+      </view>
+      <view class="staff-copy">点击下方按钮表示您同意以上两份协议及员工身份核验。您可在“联系”页的《隐私政策》中关闭自动核验。</view>
+      <view wx:if="{{error}}" class="staff-warning">{{error}}</view>
+      <button class="primary-button staff-action" disabled="{{authorizing}}" loading="{{authorizing}}" bindtap="agree">同意并核对绑定码</button>
+    </block>
+    <block wx:elif="{{state === 'loading'}}">
+      <view class="staff-title">正在核对绑定码</view>
+      <view class="staff-copy">请稍候…</view>
+    </block>
+    <block wx:elif="{{state === 'ready' || state === 'submitting'}}">
+      <view class="staff-title">绑定员工账号</view>
+      <view class="staff-copy">核对姓名后，使用本人的 MES 密码确认绑定。</view>
+      <view class="staff-identity">
+        <view>
+          <view class="staff-label">员工姓名</view>
+          <view class="staff-name">{{name}}</view>
+        </view>
+        <view class="staff-clock">
+          <view class="staff-label">绑定码剩余时间</view>
+          <view class="staff-time">{{timeLeft}}</view>
+        </view>
+      </view>
+      <form wx:if="{{state === 'ready'}}" bindsubmit="submit">
+        <label class="field-label" for="password">MES 登录密码</label>
+        <input class="input" id="password" name="password" password="{{true}}" maxlength="256" placeholder="请输入本人密码" placeholder-class="placeholder" />
+        <view wx:if="{{error}}" class="staff-warning">{{error}}</view>
+        <button class="primary-button staff-action" form-type="submit">确认绑定微信</button>
+      </form>
+      <button wx:else class="primary-button staff-action" loading disabled>正在绑定</button>
+      <view class="staff-hint">如果姓名不符，请勿提交。请联系管理员核对账号。</view>
+    </block>
+    <block wx:elif="{{state === 'success'}}">
+      <view class="staff-mark">✓</view>
+      <view class="staff-title">微信绑定成功</view>
+      <view wx:if="{{remembered}}" class="staff-copy">{{name}}，下次打开小程序，可直接从首页右上角进入员工工作台。</view>
+      <view wx:else class="staff-copy">本机未能保存授权，请到“联系”页的《隐私政策》中重新开启员工身份核验，无需重复绑定。</view>
+      <button wx:if="{{remembered}}" class="primary-button staff-action" bindtap="openWorkbench">进入员工工作台</button>
+    </block>
+    <block wx:else>
+      <view class="staff-title">暂时无法绑定</view>
+      <view class="staff-copy">{{error}}</view>
+      <button wx:if="{{retryable}}" class="primary-button staff-action" bindtap="loadPreview">重新验证</button>
+    </block>
+  </view>
+  <button wx:if="{{state !== 'submitting'}}" class="staff-home" bindtap="home">返回官网首页</button>
+</view>

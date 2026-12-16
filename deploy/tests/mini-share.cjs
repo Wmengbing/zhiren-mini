@@ -8,22 +8,29 @@ const flush = () => new Promise(resolve => setImmediate(resolve))
 function fixture(name) {
   let page
   const menus = []
+  const hidden = []
   const requests = []
   const redirects = []
   const app = { globalData: {} }
   const wx = {
     showShareMenu: options => menus.push(options),
+    hideShareMenu: options => hidden.push(options),
     switchTab: options => redirects.push(options.url),
     setNavigationBarTitle() {},
   }
   const shareSandbox = { module: { exports: {} }, wx }
   vm.runInNewContext(fs.readFileSync(path.join(root, 'utils/share.js'), 'utf8'), shareSandbox)
+  const employee = { module: { exports: {} }, wx, require: () => ({ mesBase: 'https://mes.zhirencasting.cc' }) }
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'utils/employee.js'), 'utf8'), employee)
   const sandbox = {
     wx,
+    clearInterval,
     getApp: () => app,
     Page: definition => { page = definition },
     require: name => {
       if (name === '../../utils/share') return shareSandbox.module.exports
+      if (name === '../../utils/employee') return employee.module.exports
+      if (name === '../../utils/consent') return require('../../miniprogram/utils/consent')
       assert.equal(name, '../../utils/api')
       return {
         request: url => new Promise((resolve, reject) => requests.push({ url, resolve, reject })),
@@ -34,15 +41,23 @@ function fixture(name) {
   vm.runInNewContext(fs.readFileSync(path.join(root, 'pages', name, 'index.js'), 'utf8'), sandbox)
   page.data = JSON.parse(JSON.stringify(page.data))
   page.setData = values => Object.assign(page.data, values)
-  return { page, menus, requests, redirects, app }
+  return { page, menus, hidden, requests, redirects, app }
 }
 
 async function main() {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'app.json'), 'utf8'))
   for (const route of config.pages) {
     const name = route.split('/')[1]
-    const { page, menus } = fixture(name)
+    const { page, menus, hidden } = fixture(name)
     page.onLoad({ id: '42' })
+    if (name === 'employee-bind' || name === 'employee-workbench') {
+      assert.equal(menus.length, 0)
+      assert.equal(hidden.length, 1)
+      assert.deepEqual(Array.from(hidden[0].menus), ['shareAppMessage', 'shareTimeline'])
+      assert.equal(page.onShareAppMessage, undefined)
+      assert.equal(page.onShareTimeline, undefined)
+      continue
+    }
     assert.equal(menus.length, 1, `${name}: share menu is enabled on direct entry`)
     assert.equal(Array.from(menus[0].menus).join(','), 'shareAppMessage,shareTimeline')
     assert.equal(typeof page.onShareAppMessage, 'function', `${name}: friend sharing`)

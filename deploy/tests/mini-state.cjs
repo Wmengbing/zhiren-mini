@@ -68,6 +68,17 @@ async function main() {
     const sandbox = { module: { exports: {} }, wx: { getAccountInfoSync: () => ({ miniProgram: { envVersion: version } }) }, require: () => { throw new Error('no local config') } }
     vm.runInNewContext(configCode, sandbox)
     assert.equal(sandbox.module.exports.apiBase, version === 'develop' ? 'http://127.0.0.1:18081' : 'https://zhirencasting.cc')
+    assert.equal(sandbox.module.exports.mesBase, 'https://mes.zhirencasting.cc')
+  }
+  for (const [version, platform] of [['develop', 'ios'], ['develop', 'android'], ['trial', 'devtools'], ['develop', 'devtools']]) {
+    const devBase = 'http://www.mes.com'
+    const sandbox = {
+      module: { exports: {} }, require: () => ({ mesDevtoolsBase: devBase }),
+      wx: { getAccountInfoSync: () => ({ miniProgram: { envVersion: version } }), getDeviceInfo: () => ({ platform }) },
+    }
+    vm.runInNewContext(configCode, sandbox)
+    const local = version === 'develop' && platform === 'devtools'
+    assert.equal(sandbox.module.exports.mesBase, local ? devBase : 'https://mes.zhirencasting.cc')
   }
   for (const override of ['http://127.0.0.1:8000', 'https://localhost', 'https://api.example.test/']) {
     const sandbox = { module: { exports: {} }, wx: { getAccountInfoSync: () => ({ miniProgram: { envVersion: 'release' } }) }, require: () => ({ productionApiBase: override }) }
@@ -81,6 +92,27 @@ async function main() {
   assert.equal(requestOptions.timeout, 15000)
   requestOptions.success({ statusCode: 200, data: { code: 0, data: { status: 'ok' } } })
   assert.equal((await response).status, 'ok')
+
+  const employeeCode = fs.readFileSync(path.join(root, 'miniprogram/utils/employee.js'), 'utf8')
+  for (const [detail, expected] of [
+    ['request:fail url not in domain list', 'request 合法域名'],
+    ['request:fail ssl hand shake error', 'HTTPS 验证失败'],
+    ['request:fail timeout', '超时'],
+    ['request:fail net::ERR_NAME_NOT_RESOLVED', '解析'],
+    ['request:fail net::ERR_CONNECTION_TIMED_OUT', '超时'],
+    ['request:fail net::ERR_INTERNET_DISCONNECTED', '手机网络不可用'],
+    ['request:fail net::ERR_CONNECTION_REFUSED', '拒绝连接'],
+    ['request:fail net::ERR_CONNECTION_RESET', '中断'],
+    ['request:fail', '微信错误码 123'],
+  ]) {
+    const api = {
+      module: { exports: {} }, require: () => ({ mesBase: 'https://mes.zhirencasting.cc' }),
+      wx: { request: options => options.fail({ errMsg: detail + ' private-content', errno: 123 }) },
+    }
+    vm.runInNewContext(employeeCode, api)
+    await assert.rejects(api.module.exports.preview('a'.repeat(32)), e =>
+      e.message.includes(expected) && !e.message.includes('private-content'))
+  }
 
   const appConfig = JSON.parse(fs.readFileSync(path.join(root, 'miniprogram/app.json'), 'utf8'))
   for (const page of appConfig.pages) {

@@ -1,1 +1,8 @@
-{"desc":"企业展示页面","rules":[{"action":"allow","page":"*"}]}
+{
+  "desc": "企业展示页面",
+  "rules": [
+    {"action":"disallow","page":"pages/employee-bind/index"},
+    {"action":"disallow","page":"pages/employee-workbench/index"},
+    {"action":"allow","page":"*"}
+  ]
+}

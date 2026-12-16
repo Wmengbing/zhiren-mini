@@ -1,0 +1,56 @@
+<view class="container legal-page">
+  <view class="page-heading">
+    <view class="heading-top"><text class="heading-code">ZHIREN CASTING</text><view class="heading-mark" /></view>
+    <view class="page-title">{{title}}</view>
+    <view class="legal-meta">江西志人不锈钢制品有限公司</view>
+    <view class="legal-meta">版本日期 {{version}} · 本版自上线之日起适用</view>
+  </view>
+  <view class="card legal-body">
+    <block wx:if="{{privacy}}">
+      <view class="legal-intro">您可以直接浏览公司、产品和资讯。提交咨询与员工身份核验分别征求您的同意，您可以自由选择是否使用。</view>
+      <view class="legal-title">一、您提交的咨询</view>
+      <text selectable>您主动勾选同意后才能填写表单。点击“提交合作咨询”时，我们将通过 HTTPS 把以下信息发送到公司官网后台数据库，供获授权的业务人员查阅、回复和跟进。</text>
+      <view class="legal-item"><text>称呼</text>用于在沟通时称呼您，可填写姓氏加称谓。</view>
+      <view class="legal-item"><text>手机号码</text>用于电话回复、核实需求和沟通报价。号码由您手动填写，我们不会自动读取微信绑定的手机号。</view>
+      <view class="legal-item"><text>需求描述和所选产品编号</text>用于判断产品、材质、数量等要求。只有从产品页发起咨询时才会关联该产品。</view>
+      <text selectable>公司后台会记录您同意的协议版本和提交时间，便于核实授权。为限制短时间重复提交，服务器会根据请求 IP 地址计算并保存摘要。我们不会将您的咨询信息公开展示或用于无关推广。</text>
+      <view class="legal-title">二、员工服务</view>
+      <text selectable>仅在您同意核验后，小程序才会向公司 MES 发送绑定码以核对脱敏姓名。绑定时，您输入的 MES 密码仅用于验证本人身份。我们通过微信登录临时凭证换取本小程序的用户标识（OpenID），将其摘要与员工账号关联，并记录绑定时间。</text>
+      <text selectable>本机会保存员工授权版本。开启核验后，回到首页时会向 MES 核实绑定状态，只有核验通过才显示工作台。进入工作台时使用一次性票据换取网页登录凭证。在工作台主动提交的报工、质检、照片等记录由 MES 保存，供获授权人员安排生产和追溯质量。</text>
+      <view class="legal-title">三、存储和使用期限</view>
+      <text selectable>咨询资料仅在回复和跟进本次需求所需期间保留。若形成订单，相关履约记录按合同及法定保存要求处理。员工身份关联保留至解绑或账号停用，业务记录按生产和质量追溯所需的最短期限保留。处理目的已实现且没有其他法定保存义务时，我们应及时删除或匿名化相关信息。</text>
+      <text selectable>微信提供小程序运行与身份验证服务。我们通过加密传输和后台权限控制保护信息。除经您授权或法律法规另有规定外，我们不会向其他单位或个人提供您的咨询资料。</text>
+      <view class="legal-title">四、您的选择与权利</view>
+      <text selectable>提交前取消勾选可清空本次填写内容。提交后，您可以通过下方邮箱或电话申请查阅、复制、更正、删除信息或撤回同意。请说明申请事项及大致提交时间，我们将在核实身份后处理并回复。撤回同意不影响撤回前基于同意进行的处理。</text>
+      <text selectable>已绑定员工可从“联系”页打开《隐私政策》，在文末开启或关闭本机自动核验。解除账号关联请联系公司管理员。请勿在申请中发送密码、绑定码或其他无关信息。</text>
+      <view class="legal-title">五、未成年人及政策变更</view>
+      <text selectable>本服务面向企业采购和业务人员。未满十四周岁的用户请勿自行提交个人信息，监护人可联系我们处理误填信息。信息处理目的、方式或种类发生变化时，我们会在相应功能中重新告知并征求您的同意。</text>
+    </block>
+    <block wx:else>
+      <view class="legal-intro">本协议由您与江西志人不锈钢制品有限公司订立，适用于本公司运营的微信小程序。</view>
+      <view class="legal-title">一、服务内容</view>
+      <text selectable>您可以浏览公司介绍、产品和资讯，查看联系方式，或自愿提交合作咨询。浏览公开内容无需登录或提交手机号。经公司授权的员工还可使用内部工作台。</text>
+      <view class="legal-title">二、提交合作咨询</view>
+      <text selectable>提交前请阅读本协议和《隐私政策》。请使用您有权提供的联系信息，准确描述产品和合作需求。请勿提交他人个人信息、账号密码、商业秘密或与咨询无关的敏感资料。</text>
+      <text selectable>我们根据您提交的信息联系您，核对需求并沟通方案。提交咨询不产生费用，也不代表订单成立。产品规格、价格、交付和质量要求以双方另行确认的合同为准。</text>
+      <view class="legal-title">三、员工账号和操作</view>
+      <text selectable>请仅绑定本人的员工账号，妥善保管密码及绑定码，在授权范围内如实提交业务记录。发现账号异常、设备遗失或岗位变动，请及时联系公司管理员处理。公司可在授权终止时关闭对应的工作台访问权限。</text>
+      <view class="legal-title">四、使用规范</view>
+      <text selectable>请勿恶意提交重复信息、干扰服务运行或未经授权访问他人数据。小程序中的图片、文字和商标归相应权利人所有，未经许可不得用于侵犯他人权益的活动。</text>
+      <view class="legal-title">五、服务变更和争议处理</view>
+      <text selectable>因维护或网络故障，服务可能暂时中断，您可通过下方方式联系我们。协议发生重要变化时，我们会在相关服务中提示。若有争议，双方可先协商解决，也可依法向有管辖权的人民法院提起诉讼。</text>
+    </block>
+    <view class="legal-title">联系我们</view>
+    <text selectable>江西志人不锈钢制品有限公司</text>
+    <text selectable>邮箱　info@jxzrcasting.com</text>
+    <text selectable>电话　0791-88670101</text>
+  </view>
+  <view wx:if="{{privacy && settings}}" class="card legal-body staff-setting">
+    <view class="legal-title">员工身份核验（仅限已绑定员工）</view>
+    <text>普通访客无需开启。选择开启表示同意本页员工服务条款及《用户服务协议》，允许本机通过微信登录核验员工身份。关闭后首页将停止自动核验。</text>
+    <navigator class="terms-link" url="/pages/legal/index?doc=terms">查看《用户服务协议》</navigator>
+    <button class="ghost-button" loading="{{busy}}" disabled="{{busy}}" bindtap="changeEmployeeCheck">{{employeeEnabled ? '关闭本机自动核验' : '同意并核验已绑定身份'}}</button>
+    <view wx:if="{{notice}}" class="legal-meta">{{notice}}</view>
+  </view>
+  <button class="primary-button legal-back" bindtap="back">返回</button>
+</view>

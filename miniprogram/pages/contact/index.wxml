@@ -14,5 +14,9 @@
   </view>
   <image wx:if="{{contact.wechat_qr}}" src="{{contact.wechat_qr}}" mode="widthFix" class="qr-image" />
   <view class="contact-inquiry"><view class="contact-inquiry-title">有想法，聊一聊。</view><view class="contact-inquiry-subtitle">留下产品、图纸或合作需求</view><button class="primary-button inquiry-button" bindtap="inquire">提交合作咨询 <text>↗</text></button></view>
+  <view class="agreement-links">
+    <navigator url="/pages/legal/index?doc=terms">《用户服务协议》</navigator>
+    <navigator url="/pages/legal/index?doc=privacy&settings=1">《隐私政策》</navigator>
+  </view>
   <view class="brand-footer"><view class="brand-footer-title">ZHIREN</view><view class="brand-footer-caption">PRECISION STARTS WITH A CONVERSATION</view></view>
 </view>

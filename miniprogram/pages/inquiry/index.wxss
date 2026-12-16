@@ -6,8 +6,13 @@
 .form-section-title>text{font-size:19rpx;color:#ee642d;margin-right:15rpx;font-weight:500;letter-spacing:2rpx}
 .form-second{border-top:1rpx solid #edf0f3;margin-top:35rpx;padding-top:33rpx}
 .message-count{font-size:20rpx;color:#adb3bd;font-weight:400}
-.consent{display:flex;align-items:center;color:#969faa;font-size:22rpx;margin-top:25rpx;line-height:1.7}
-.consent checkbox{transform:scale(.76);flex-shrink:0;margin-left:-9rpx}
-.submit-button{margin-top:28rpx;justify-content:space-between;padding:0 29rpx}
-.submit-button>text:last-child{font-size:31rpx}
-.inquiry-footnote{text-align:center;color:#a6aeba;font-size:21rpx;margin-top:29rpx}
+.notice{margin-bottom:24rpx}
+.notice-copy{font-size:26rpx;line-height:1.78;color:#535e6b;margin-top:18rpx}
+.notice-copy text{color:#232d3a;font-weight:600}
+.notice .agreement-links{margin:10rpx -12rpx 18rpx;justify-content:flex-start}
+.consent{display:flex;align-items:flex-start;color:#273140;font-size:27rpx;padding:24rpx 0 8rpx;border-top:1rpx solid #e6e9ee;line-height:1.6}
+.consent checkbox{flex-shrink:0;margin-right:12rpx}
+.notice-hint{color:#646f7c;font-size:24rpx;line-height:1.6;margin-top:10rpx}
+.inquiry-form .field-label{justify-content:flex-start}
+.inquiry-form .message-count{margin-left:auto}
+.submit-button{margin-top:28rpx;width:100%}

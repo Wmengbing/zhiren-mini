@@ -21,3 +21,4 @@ jobs:
         working-directory: admin
       - run: node deploy/tests/mini-state.cjs
       - run: node deploy/tests/mini-share.cjs
+      - run: node deploy/tests/mini-privacy.cjs

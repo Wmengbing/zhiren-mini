@@ -1,8 +1,40 @@
 <view class="container inquiry-page">
-  <view class="page-heading"><view class="heading-top"><text class="heading-code">START A CONVERSATION</text><view class="heading-mark" /></view><view class="page-title">聊聊您的需求</view><view class="page-subtitle">从一个想法、一张图纸，开启合作的可能</view></view>
-  <view wx:if="{{productName}}" class="product-tip"><text class="product-tip-label">正在咨询产品</text><text>{{productName}}</text></view>
-  <view class="inquiry-form card"><view class="form-section-title"><text>01</text> 联系信息</view><view class="field-label"><text>您的称呼 <text class="required">*</text></text></view><input class="input" placeholder="请输入您的称呼" placeholder-class="placeholder" maxlength="50" value="{{name}}" bindinput="nameInput" /><view class="field-label"><text>联系电话 <text class="required">*</text></text></view><input class="input" placeholder="请输入中国大陆手机号" placeholder-class="placeholder" type="number" maxlength="11" value="{{phone}}" bindinput="phoneInput" />
-  <view class="form-section-title form-second"><text>02</text> 合作需求</view><view class="field-label"><text>需求描述 <text class="required">*</text></text><text class="message-count">{{message.length}} / 1000</text></view><textarea class="textarea" placeholder="您需要什么产品？可填写用途、材质、数量或图纸要求。" placeholder-class="placeholder" maxlength="1000" value="{{message}}" bindinput="messageInput" /></view>
-  <checkbox-group bindchange="consentChange"><label class="consent"><checkbox value="yes" color="#ee642d" /><text>同意提交以上信息，仅用于本次业务联系</text></label></checkbox-group><view class="inquiry-footnote" bindtap="showPrivacy">阅读《联系信息使用说明》 ↗</view><button class="primary-button submit-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit"><text>提交合作咨询</text><text>↗</text></button>
-  <view class="inquiry-footnote">每一次沟通，都是合作的开始。</view>
+  <view class="page-heading">
+    <view class="heading-top"><text class="heading-code">START A CONVERSATION</text><view class="heading-mark" /></view>
+    <view class="page-title">{{sent ? '咨询已提交' : '聊聊您的需求'}}</view>
+    <view class="page-subtitle">{{sent ? '我们会根据您的需求与您联系。' : '从一个想法、一张图纸，开启合作的可能'}}</view>
+  </view>
+  <button wx:if="{{sent}}" class="primary-button" bindtap="home">返回首页</button>
+  <block wx:else>
+    <view wx:if="{{productName}}" class="product-tip"><text class="product-tip-label">正在咨询产品</text><text>{{productName}}</text></view>
+    <view class="card inquiry-form notice">
+      <view class="form-section-title">提交前请阅读</view>
+      <view class="notice-copy">江西志人不锈钢制品有限公司将通过本表单收集您填写的<text>称呼、手机号、需求描述</text>及所选产品。提交后，信息保存在公司后台，供授权人员核对需求、电话回复和跟进本次咨询。</view>
+      <view class="agreement-links">
+        <navigator url="/pages/legal/index?doc=terms">《用户服务协议》</navigator>
+        <navigator url="/pages/legal/index?doc=privacy">《隐私政策》</navigator>
+      </view>
+      <checkbox-group bindchange="consentChange">
+        <label class="consent">
+          <checkbox value="agree" color="#c84914" checked="{{consent || authorizing}}" disabled="{{submitting || authorizing}}" />
+          <text>我已阅读并同意以上两份协议，授权公司按上述用途处理本次咨询信息。</text>
+        </label>
+      </checkbox-group>
+      <view class="notice-hint">{{authorizing ? '正在确认微信隐私授权…' : (consent ? '取消勾选将清空未提交的内容。' : '勾选后即可填写。不提交咨询也能浏览产品。')}}</view>
+    </view>
+    <block wx:if="{{consent}}">
+      <view class="inquiry-form card">
+        <view class="form-section-title"><text>01</text> 联系信息</view>
+        <label class="field-label" for="name">您的称呼 <text class="required">*</text></label>
+        <input id="name" class="input" data-field="name" placeholder="请输入您的称呼" placeholder-class="placeholder" maxlength="50" value="{{name}}" bindinput="edit" disabled="{{submitting}}" />
+        <label class="field-label" for="phone">联系电话 <text class="required">*</text></label>
+        <input id="phone" class="input" data-field="phone" placeholder="请输入中国大陆手机号" placeholder-class="placeholder" type="number" maxlength="11" value="{{phone}}" bindinput="edit" disabled="{{submitting}}" />
+        <view class="form-section-title form-second"><text>02</text> 合作需求</view>
+        <label class="field-label" for="message"><text>需求描述 <text class="required">*</text></text><text class="message-count">{{message.length}} / 1000</text></label>
+        <textarea id="message" class="textarea" data-field="message" placeholder="请填写用途、材质、数量等，避免填写敏感信息。" placeholder-class="placeholder" maxlength="1000" value="{{message}}" bindinput="edit" disabled="{{submitting}}" />
+      </view>
+      <button class="primary-button submit-button" loading="{{submitting}}" disabled="{{!consent || submitting}}" bindtap="submit">{{submitting ? '正在提交' : '提交合作咨询'}}</button>
+    </block>
+    <button wx:else class="ghost-button submit-button" bindtap="home">暂不同意，继续浏览</button>
+  </block>
 </view>

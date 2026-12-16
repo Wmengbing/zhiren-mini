@@ -3,7 +3,11 @@
     <image lazy-load class="hero-photo" src="{{settings.hero_image_mobile_url || settings.hero_image_url || '/assets/images/official-workshop.jpg'}}" mode="aspectFill" />
     <view class="hero-shade" />
     <view class="hero-content">
-      <view class="brand-row"><image lazy-load class="brand-logo" src="/assets/images/official-logo.png" mode="aspectFit" /><view class="brand-location">JIANGXI · CHINA</view></view>
+      <view class="brand-row">
+        <image lazy-load class="brand-logo" src="/assets/images/official-logo.png" mode="aspectFit" />
+        <button wx:if="{{employeeBound}}" class="employee-link" hover-class="employee-link-active" bindtap="goWorkbench">员工工作台 <text>↗</text></button>
+        <view wx:else class="brand-location">JIANGXI · CHINA</view>
+      </view>
       <view class="hero-caption"><view class="orange-dot" /><text>PRECISION CASTING &amp; METALWORK</text></view>
       <view class="hero-title"><view wx:for="{{heroLines}}" wx:key="*this">{{item}}</view></view>
       <view class="hero-subtitle">{{settings.hero_subtitle || '铜合金、不锈钢及合金碳钢精密铸造件'}}</view>

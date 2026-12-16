@@ -52,3 +52,6 @@ button[disabled]{opacity:.5}
 .brand-footer{padding:56rpx 0 16rpx;text-align:center}
 .brand-footer-title{font-size:42rpx;font-weight:700;color:#c3c8d0;letter-spacing:12rpx}
 .brand-footer-caption{font-size:17rpx;color:#9da4ae;letter-spacing:3rpx;margin-top:10rpx}
+.agreement-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin:14rpx 0}
+.agreement-links navigator{padding:16rpx 8rpx;font-size:27rpx;line-height:1.5;font-weight:600;color:#a74013;text-decoration:underline;border-radius:8rpx}
+.agreement-links navigator:active{background:#fff1e9}

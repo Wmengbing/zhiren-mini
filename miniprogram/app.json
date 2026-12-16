@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/home/index", "pages/products/index", "pages/news/index", "pages/contact/index",
-    "pages/company/index", "pages/product-detail/index", "pages/news-detail/index", "pages/inquiry/index"
+    "pages/company/index", "pages/product-detail/index", "pages/news-detail/index", "pages/inquiry/index",
+    "pages/employee-bind/index", "pages/employee-workbench/index", "pages/legal/index"
   ],
   "window": {"navigationBarTitleText": "志人制造", "navigationBarBackgroundColor": "#ffffff", "navigationBarTextStyle": "black", "backgroundColor": "#f7f8fa"},
   "tabBar": {
